@@ -24,15 +24,19 @@ jobs:
           python3 - <<'PY'
           import json, os, urllib.request
           base = "https://half-light-afx83y-preview.freebuff.site"
-          with urllib.request.urlopen(base + "/file-manifest.json", timeout=30) as r:
-              files = json.load(r)
+          ua = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          def fetch(path):
+              req = urllib.request.Request(base + "/" + path, headers={"User-Agent": ua, "Accept": "*/*"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.read()
+          files = json.loads(fetch("file-manifest.json").decode("utf-8"))
           for path in files:
               dest = path.lstrip("/")
               if ".." in dest.split("/") or dest.startswith(".github/"):
                   raise SystemExit("unsafe path: " + path)
               os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
-              with urllib.request.urlopen(base + "/" + path, timeout=30) as r, open(dest, "wb") as f:
-                  f.write(r.read())
+              with open(dest, "wb") as f:
+                  f.write(fetch(path))
           print("Downloaded", len(files), "files")
           PY
       - name: Commit synced source
