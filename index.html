@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070812">
+  <meta name="description" content="HALF-LIGHT is a small card battler about two skies. Every card is two choices. Every choice bends the horizon.">
+  <title>HALF-LIGHT — A Card Game of Two Skies</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='s' cx='35%25' cy='30%25'%3E%3Cstop stop-color='%23ffe7b0'/%3E%3Cstop offset='1' stop-color='%23f08a3c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='%23161031'/%3E%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='url(%23s)'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23ffd98a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-game.css">
+  <link rel="stylesheet" href="styles-cards.css">
+  <link rel="stylesheet" href="styles-overlays.css">
+  <link rel="stylesheet" href="styles-extra.css">
+  <link rel="stylesheet" href="styles-expansion.css">
+  <link rel="stylesheet" href="styles-codex.css">
+  <link rel="stylesheet" href="styles-atmosphere.css">
+  <link rel="stylesheet" href="styles-meta.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="bg-wash" class="bg-wash" data-lean="none" aria-hidden="true">
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="wash wash-moon"></div>
+    <div class="wash wash-sun"></div>
+    <div class="horizon-glow"></div>
+  </div>
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <!-- ───────────────────────── TITLE ───────────────────────── -->
+  <section id="title-screen" class="title-screen" aria-labelledby="title-logo">
+    <div class="title-starfield" aria-hidden="true"></div>
+    <div class="title-inner">
+      <div class="emblem" aria-hidden="true">
+        <div class="emblem-rays"></div>
+        <div class="emblem-ring"></div>
+        <div class="emblem-disc">
+          <div class="emblem-moon"><i></i><i></i><i></i></div>
+          <div class="emblem-sun"></div>
+        </div>
+        <span class="emblem-spark s1"></span>
+        <span class="emblem-spark s2"></span>
+        <span class="emblem-spark s3"></span>
+      </div>
+      <p class="kicker">A card game of two skies</p>
+      <h1 id="title-logo" class="title-logo"><span class="logo-half">Half</span><span class="logo-dash">—</span><span class="logo-light">Light</span></h1>
+      <p class="tagline">Every card is two choices.<br><em>Every choice bends the sky.</em></p>
+      <div id="title-actions" class="title-actions">
+        <button id="btn-begin" class="btn btn-primary btn-big" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></g></svg>
+          Begin the Duel
+        </button>
+        <button id="btn-continue" class="btn btn-continue" type="button" hidden>Continue Run</button>
+        <button class="btn btn-ghost" type="button" data-open-help>How to Play</button>
+      </div>
+      <div class="title-modes" aria-label="Run modes">
+        <button id="btn-nightmare" class="mode-btn" type="button">
+          <span class="mode-glyph" aria-hidden="true">✦</span>
+          <span class="mode-text"><b>Nightmare</b><small id="nightmare-note">Locked</small></span>
+        </button>
+        <button id="btn-daily" class="mode-btn" type="button">
+          <span class="mode-glyph" aria-hidden="true">☼</span>
+          <span class="mode-text"><b>Daily Run</b><small id="daily-date">Today</small></span>
+        </button>
+      </div>
+      <p class="title-meta"><span>4 foes</span><i></i><span>8 boons</span><i></i><span>About 12 minutes</span></p>
+      <p id="best-line" class="best-line" hidden></p>
+    </div>
+    <div class="title-cards" aria-hidden="true">
+      <div class="ghost-card ghost-left">
+        <div class="ghost-half ghost-dawn"><span>Dawn</span><b>Deal 5</b></div>
+        <div class="ghost-band"><i></i><strong>Ember</strong></div>
+        <div class="ghost-half ghost-dusk"><span>Dusk</span><b>Ward 5</b></div>
+      </div>
+      <div class="ghost-card ghost-right">
+        <div class="ghost-half ghost-dawn"><span>Dawn</span><b>Draw 2</b></div>
+        <div class="ghost-band"><i></i><strong>Thread</strong></div>
+        <div class="ghost-half ghost-dusk"><span>Dusk</span><b>Deal 4</b></div>
+      </div>
+    </div>
+    <p class="title-foot">Best played with sound on <span>·</span> Press <kbd>Enter</kbd> to begin</p>
+  </section>
+
+  <!-- ───────────────────────── GAME ───────────────────────── -->
+  <div id="game" class="game is-hidden" data-lean="none">
+    <header class="topbar">
+      <div class="brand-mini" aria-label="Half-Light">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Half<i>—</i>Light</span>
+      </div>
+      <div id="chapter-track" class="chapter-track" aria-label="Journey progress"></div>
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <g class="sound-waves" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M15.2 9a4.4 4.4 0 0 1 0 6"/><path d="M18 6.4a8 8 0 0 1 0 11.2"/>
+            </g>
+            <path class="sound-slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn help-btn" type="button" data-open-help aria-label="How to play" title="How to play">?</button>
+      </div>
+    </header>
+
+    <main class="arena">
+      <section id="enemy-stage" class="enemy-stage" data-enemy="mire" aria-label="Opponent">
+        <div class="enemy-heading">
+          <p id="enemy-chapter" class="eyebrow">Foe I of III</p>
+          <h1 id="enemy-name">The Mire</h1>
+          <p id="enemy-epithet" class="enemy-epithet">A hunger that learned to wait</p>
+        </div>
+
+        <div id="enemy-figure" class="enemy-figure">
+          <div class="enemy-aura" aria-hidden="true"></div>
+          <div id="enemy-art" class="enemy-art"></div>
+          <div class="enemy-floor" aria-hidden="true"></div>
+        </div>
+
+        <div class="enemy-status">
+          <div class="bar enemy-bar" role="progressbar" aria-label="Opponent vitality" aria-valuemin="0" aria-valuemax="34" aria-valuenow="34" id="enemy-bar">
+            <div id="enemy-hp-fill" class="bar-fill"></div>
+            <span id="enemy-hp-text" class="bar-text">34 / 34</span>
+          </div>
+          <div id="enemy-chips" class="status-chips"></div>
+        </div>
+
+        <aside id="intent-card" class="intent-card" aria-live="polite">
+          <div class="intent-top">
+            <span class="intent-tag">Intent</span>
+            <span id="intent-name" class="intent-name">Grasp</span>
+          </div>
+          <div id="intent-lines" class="intent-lines"></div>
+        </aside>
+      </section>
+
+      <section class="horizon" aria-label="The Horizon">
+        <div class="horizon-labels">
+          <div id="omen-night" class="omen-label omen-night">
+            <span class="omen-name">Nightfall</span>
+            <span class="omen-desc">Apply 2 Weak · Draw 2</span>
+          </div>
+          <div class="horizon-center">
+            <span class="horizon-title">The Horizon</span>
+            <span id="horizon-state" class="horizon-state">Balanced</span>
+          </div>
+          <div id="omen-day" class="omen-label omen-day">
+            <span class="omen-name">Daybreak</span>
+            <span class="omen-desc">Deal 7 · Gain 5 Ward</span>
+          </div>
+        </div>
+        <div id="horizon-track" class="horizon-track" aria-hidden="true">
+          <div class="track-line"></div>
+          <div class="track-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="horizon-marker" class="horizon-marker"><span></span></div>
+        </div>
+        <div class="horizon-poles" aria-hidden="true"><span>Dusk</span><span>Dawn</span></div>
+      </section>
+
+      <section class="player-zone" aria-label="Your side">
+        <div class="player-strip">
+          <div class="stat stat-hp">
+            <span class="stat-label">Resolve</span>
+            <div class="bar player-bar" role="progressbar" aria-label="Your Resolve" aria-valuemin="0" aria-valuemax="40" aria-valuenow="40" id="player-bar">
+              <div id="player-hp-fill" class="bar-fill"></div>
+              <span id="player-hp-text" class="bar-text">40 / 40</span>
+            </div>
+          </div>
+          <div class="stat stat-energy">
+            <span class="stat-label">Light</span>
+            <div id="energy" class="energy" aria-label="3 Light"></div>
+          </div>
+          <div id="player-block" class="chip chip-ward zero" title="Ward blocks damage until your next turn.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span id="player-block-text">Ward 0</span>
+          </div>
+          <div class="pile-counts" aria-label="Card piles">
+            <span class="pile-chip" title="Cards left to draw">Deck <b id="draw-count">0</b></span>
+            <span class="pile-chip" title="Cards waiting to return">Discard <b id="discard-count">0</b></span>
+          </div>
+        </div>
+
+        <div id="hand-wrap" class="hand-wrap">
+          <div id="hand" class="hand" role="group" aria-label="Your hand"></div>
+        </div>
+
+        <div class="turn-row">
+          <p id="hint-line" class="hint">Click the <b class="gold">gold top</b> or <b class="violet">violet bottom</b> of a card. <span class="key-hint"><kbd>1</kbd>–<kbd>8</kbd> Dawn · <kbd>Shift</kbd> Dusk · <kbd>E</kbd> End</span></p>
+          <button id="btn-end" class="btn end-btn" type="button">End Turn <kbd>E</kbd></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ───────────────────────── TOAST + OMEN ───────────────────────── -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="omen-banner" class="omen-banner" role="status" aria-live="assertive">
+    <div class="omen-emblem"><span class="omen-half omen-half-l"></span><span class="omen-half omen-half-r"></span></div>
+    <div class="omen-text">
+      <p class="omen-kicker">The sky answers</p>
+      <h2 id="omen-title">Daybreak</h2>
+      <p id="omen-sub">Deal 7 damage · Gain 5 Ward</p>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── BOON ───────────────────────── -->
+  <section id="boon-screen" class="overlay boon-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="boon-title">
+    <div class="overlay-panel boon-panel">
+      <p class="eyebrow">Before the first step</p>
+      <h2 id="boon-title">Choose a boon.</h2>
+      <p id="boon-sub" class="boon-sub">One gift of the sky. It stays with you for the whole run.</p>
+      <div id="boon-grid" class="boon-grid"></div>
+      <button id="btn-boon-back" class="btn btn-ghost btn-small" type="button">Back to title</button>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── REWARD ───────────────────────── -->
+  <section id="reward-screen" class="overlay is-hidden" aria-labelledby="reward-title">
+    <div class="overlay-panel reward-panel">
+      <p id="reward-eyebrow" class="eyebrow">The Mire fades</p>
+      <h2 id="reward-title">Take a thread of light.</h2>
+      <p id="reward-sub" class="reward-sub">You catch your breath. Choose one card to add to your deck.</p>
+      <div id="reward-cards" class="reward-cards"></div>
+      <button id="btn-skip-reward" class="btn btn-ghost btn-small" type="button">Take nothing</button>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── END ───────────────────────── -->
+  <section id="end-screen" class="overlay is-hidden" aria-labelledby="end-title">
+    <div class="overlay-panel end-panel">
+      <p id="end-eyebrow" class="eyebrow">The crown is ash</p>
+      <h2 id="end-title">You brought the dawn.</h2>
+      <p id="end-story" class="end-story"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <p id="end-best" class="end-best"></p>
+      <div id="end-actions" class="end-actions">
+        <button id="btn-again" class="btn btn-primary" type="button">Walk Again</button>
+        <button id="btn-title" class="btn btn-ghost" type="button">Title Screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── HELP ───────────────────────── -->
+  <section id="help-modal" class="overlay help-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="overlay-panel help-panel">
+      <button id="btn-close-help" class="icon-btn help-close" type="button" aria-label="Close help">×</button>
+      <p class="eyebrow">The keeper's notes</p>
+      <h2 id="help-title">How to bend the sky</h2>
+      <div class="help-lead">
+        <div class="mini-card" aria-hidden="true">
+          <div class="mini-dawn"><span>Dawn</span><b>gold top</b></div>
+          <div class="mini-band">cost <i>1</i></div>
+          <div class="mini-dusk"><span>Dusk</span><b>violet bottom</b></div>
+        </div>
+        <p>Every card is two cards in one. <b class="gold">Dawn</b> is the gold top half. <b class="violet">Dusk</b> is the violet bottom half. Pick the half you want and click it. Both halves use the same Light cost.</p>
+      </div>
+      <div class="help-grid">
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <h3>Draw and spend Light</h3>
+          <p>Each turn you draw 5 cards and gain 3 Light. The gem in a card's center band is its cost. Unplayed cards are discarded at the end of your turn.</p>
+        </div>
+        <div class="help-step">
+          <span class="help-num">2</span>
+          <h3>Tilt the Horizon</h3>
+          <p>Every play moves the Horizon one step toward its side. A few cards swing it 2. The small label on each half shows the exact shift before you commit.</p>
+        </div>
+        <div class="help-step">
+          <span class="help-num">3</span>
+          <h3>Break the sky</h3>
+          <p>At <b class="gold">+3</b>, Daybreak strikes: deal 7 damage and gain 5 Ward. At <b class="violet">−3</b>, Nightfall falls: apply 2 Weak and draw 2. Then the Horizon resets to the middle. Foe tilts count for you too.</p>
+        </div>
+        <div class="help-step">
+          <span class="help-num">4</span>
+          <h3>Read the Intent</h3>
+          <p>Your foe shows its next move. Ward blocks damage, then fades at the start of your next turn. Weak cuts the foe's attack damage by 25% for its turns, up to 3 stacks. Win four duels; take one new card after each. Choose a boon before every run.</p>
+        </div>
+      </div>
+      <div class="help-keys">
+        <span><kbd>1</kbd>–<kbd>8</kbd> play Dawn</span>
+        <span><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>8</kbd> play Dusk</span>
+        <span><kbd>E</kbd> end turn</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+      <button class="btn btn-primary help-ok" type="button" data-close-help>To the sky</button>
+    </div>
+  </section>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#070812;color:#f6ead6;z-index:99;padding:24px;text-align:center">HALF-LIGHT needs JavaScript to bend the sky. Please turn it on and reload.</p></noscript>
+  <script src="js/art.js"></script>
+  <script src="js/expansion.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art-expansion.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/codex.js"></script>
+  <script src="js/atmosphere.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

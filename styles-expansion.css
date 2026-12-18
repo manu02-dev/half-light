@@ -1,0 +1,11 @@
+/* ───────────────── HALF-LIGHT · expansion accents ───────────────── */
+.art-glasswright .glass-shard{animation:glassDrift 6.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.art-glasswright .glass-shard.s2{animation-delay:-1.1s}
+.art-glasswright .glass-shard.s3{animation-delay:-2.4s}
+.art-glasswright .glass-shard.s4{animation-delay:-3.7s}
+.art-glasswright .glass-prism-beam{animation:glassBeam 5.2s ease-in-out infinite}
+@keyframes glassDrift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes glassBeam{0%,100%{opacity:.12}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){
+  .art-glasswright .glass-shard,.art-glasswright .glass-prism-beam{animation:none}
+}

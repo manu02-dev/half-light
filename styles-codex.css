@@ -1,0 +1,120 @@
+/* ───────────────── HALF-LIGHT · Codex & achievements ───────────────── */
+.codex-open-btn svg{width:16px;height:16px;flex:0 0 auto}
+
+.codex-overlay{z-index:75;align-items:center;padding:18px}
+.codex-panel{width:min(1080px,100%);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:clamp(20px,3.4vh,34px) clamp(16px,3.2vw,38px) clamp(14px,2.4vh,22px);border-radius:26px}
+.codex-head{flex:0 0 auto;padding-right:44px}
+.codex-panel h2{text-align:left;margin:0 0 4px;font-size:clamp(26px,4vh,38px)}
+.codex-sub{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2vh,18px);line-height:1.35;color:rgba(240,230,216,.72);margin:0 0 14px;max-width:680px}
+.codex-close{position:absolute;top:14px;right:14px;z-index:4;width:34px;height:34px;font-family:var(--ui);font-size:22px;font-weight:300;line-height:1}
+
+.codex-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;flex:0 0 auto}
+.codex-tab{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,234,214,.68);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.codex-tab b{font-family:var(--ui);font-size:10px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.5);background:rgba(0,0,0,.25);border-radius:999px;padding:2px 7px;line-height:1.2}
+.codex-tab:hover{background:rgba(255,255,255,.08);color:var(--cream);border-color:rgba(255,220,160,.35);transform:translateY(-1px)}
+.codex-tab.is-active{color:#2a1707;background:linear-gradient(135deg,#ffeec4,#ffc86f 52%,#f08b45);border-color:rgba(255,248,225,.6);box-shadow:0 6px 20px rgba(255,142,70,.25)}
+.codex-tab.is-active b{color:#2a1707;background:rgba(255,255,255,.35)}
+.codex-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.codex-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 6px 4px 2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;overscroll-behavior:contain}
+.codex-body::-webkit-scrollbar{width:8px}
+.codex-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+.codex-body::-webkit-scrollbar-track{background:transparent}
+.codex-empty{display:grid;place-items:center;min-height:180px;padding:24px;text-align:center}
+.codex-empty p{font-family:var(--serif);font-style:italic;font-size:19px;color:rgba(240,230,216,.62);margin:0}
+
+.codex-grid{display:grid;gap:14px;align-items:stretch}
+.codex-card-grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.codex-foe-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.codex-boon-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.codex-ach-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+
+/* ── cards ── */
+.codex-card{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#0e0c1c;box-shadow:0 12px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.14);min-width:0}
+.codex-card.is-rare{box-shadow:0 12px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,214,138,.62),0 0 24px rgba(255,180,90,.14)}
+.codex-half{padding:10px 12px 20px;position:relative;min-height:92px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.codex-dawn{background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.4),transparent 48%),linear-gradient(135deg,#fff0cf,#ffd68e 46%,#f1ac60);color:#3a220f}
+.codex-dusk{background:radial-gradient(ellipse at 0% 100%,rgba(135,100,255,.36),transparent 55%),linear-gradient(135deg,#352264,#221443 52%,#150e30);color:#e9deff}
+.codex-half-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--display);font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.82;line-height:1;position:relative;z-index:1}
+.codex-half-head svg{width:16px;height:16px;opacity:.85;flex:0 0 auto}
+.codex-half-text{font-size:12px;line-height:1.3;font-weight:500;margin:0;position:relative;z-index:1;overflow-wrap:anywhere}
+.codex-tilt{position:absolute;left:12px;bottom:6px;font-size:7.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.62;line-height:1;white-space:nowrap}
+.codex-dusk .codex-tilt{color:#cbbcf4}
+.codex-band{height:30px;background:linear-gradient(180deg,#17132b,#0b0918);display:flex;align-items:center;justify-content:center;position:relative;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(0,0,0,.5);flex:0 0 auto}
+.codex-name{font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f8ecda;padding:0 26px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.codex-cost{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--ui);font-weight:700;font-size:11px;color:#2c1808;background:radial-gradient(circle at 34% 30%,#fff5d8,#ffca73 58%,#e9893e);box-shadow:0 0 0 1.5px rgba(255,244,220,.6),0 0 10px rgba(255,170,80,.35);line-height:1}
+.codex-rare-dot{position:absolute;right:10px;top:50%;width:6px;height:6px;transform:translateY(-50%) rotate(45deg);background:#ffd27a;box-shadow:0 0 8px rgba(255,200,110,.9)}
+.codex-flavor{margin:0;padding:9px 12px 10px;font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.3;color:rgba(240,230,216,.7);background:rgba(7,8,18,.55);border-top:1px solid rgba(255,255,255,.06);min-height:38px;overflow-wrap:anywhere}
+.codex-card.is-locked{opacity:.72;box-shadow:0 12px 26px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.14)}
+.codex-card.is-locked .codex-dawn{background:linear-gradient(135deg,#2a2538,#1a1728);color:rgba(255,255,255,.35)}
+.codex-card.is-locked .codex-dusk{background:linear-gradient(135deg,#1d1930,#120f22);color:rgba(255,255,255,.3)}
+.codex-card.is-locked .codex-band{background:#0b0918}
+.codex-card.is-locked .codex-name{color:rgba(255,255,255,.35);letter-spacing:.2em}
+.codex-card.is-locked .codex-flavor{color:rgba(240,230,216,.4);font-style:normal;font-family:var(--ui);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ── foes ── */
+.codex-foe{display:flex;flex-direction:column;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;min-width:0}
+.codex-foe-art{height:168px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 70%,rgba(120,90,220,.18),transparent 65%),rgba(7,8,18,.45);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden;padding:6px}
+.codex-foe-art svg{width:100%;height:100%;max-height:160px;object-fit:contain}
+.codex-art-fallback{font-family:var(--display);font-size:42px;color:rgba(255,255,255,.3)}
+.codex-foe-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.codex-foe-numeral{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,226,178,.7);margin:0}
+.codex-foe-info h3{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:.03em;color:#fbf0de;margin:0;line-height:1.15}
+.codex-foe-epithet{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.3;color:rgba(240,230,216,.72);margin:0 0 4px;overflow-wrap:anywhere}
+.codex-foe-hp{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#ffd9a0;margin:0 0 6px}
+.codex-foe-hp svg{width:13px;height:13px}
+.codex-pattern{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.codex-pattern li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05);font-size:11px;line-height:1.25}
+.codex-intent-name{font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffe3ad;white-space:nowrap}
+.codex-intent-detail{font-size:10.5px;color:rgba(240,232,220,.7);text-align:right}
+.codex-foe.is-locked{opacity:.72;border-style:dashed}
+.codex-foe.is-locked .codex-foe-art{background:rgba(7,8,18,.55);color:rgba(255,255,255,.25);font-family:var(--display);font-size:42px}
+.codex-foe.is-locked h3{color:rgba(255,255,255,.4);letter-spacing:.2em}
+
+/* ── boons ── */
+.codex-boon{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);min-width:0}
+.codex-boon-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#2a1707;background:radial-gradient(circle at 34% 30%,#fff5d8,#ffca73 58%,#e9893e);box-shadow:0 0 0 1px rgba(255,244,220,.55),0 0 18px rgba(255,170,80,.28)}
+.codex-boon-icon svg{width:24px;height:24px}
+.codex-boon-copy{min-width:0}
+.codex-boon-copy h3{font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#ffe3ad;margin:0 0 4px;line-height:1.2}
+.codex-boon-desc{font-size:12.5px;line-height:1.45;color:rgba(240,232,220,.86);margin:0;overflow-wrap:anywhere}
+.codex-boon-flavor{font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.3;color:rgba(240,230,216,.6);margin:5px 0 0;overflow-wrap:anywhere}
+.codex-boon.is-locked{opacity:.7;border-style:dashed}
+.codex-boon.is-locked .codex-boon-icon{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);box-shadow:none;font-family:var(--display);font-size:18px}
+.codex-boon.is-locked h3{color:rgba(255,255,255,.4);letter-spacing:.2em}
+
+/* ── achievements ── */
+.codex-ach{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);min-width:0;opacity:.72}
+.codex-ach.is-unlocked{opacity:1;background:linear-gradient(150deg,rgba(255,210,122,.1),rgba(255,255,255,.03));border-color:rgba(255,210,122,.38);box-shadow:0 0 22px rgba(255,180,90,.08)}
+.codex-ach-medal{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4)}
+.codex-ach.is-unlocked .codex-ach-medal{color:#2a1707;background:radial-gradient(circle at 34% 30%,#fff5d8,#ffca73 58%,#e9893e);border-color:rgba(255,244,220,.6);box-shadow:0 0 16px rgba(255,170,80,.35)}
+.codex-ach-medal svg{width:21px;height:21px}
+.codex-ach-copy{min-width:0}
+.codex-ach-copy h3{font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fbf0de;margin:0 0 3px;line-height:1.25}
+.codex-ach.is-unlocked .codex-ach-copy h3{color:#ffe3ad}
+.codex-ach-copy p{font-size:12px;line-height:1.4;color:rgba(240,232,220,.72);margin:0 0 5px;overflow-wrap:anywhere}
+.codex-ach-state{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.codex-ach.is-unlocked .codex-ach-state{color:#ffd27a}
+
+/* ── mobile ── */
+@media (max-width:760px){
+  .codex-overlay{padding:10px}
+  .codex-panel{padding:18px 12px 12px;max-height:calc(100dvh - 20px);border-radius:20px}
+  .codex-head{padding-right:36px}
+  .codex-panel h2{font-size:26px}
+  .codex-sub{font-size:15px;margin-bottom:10px}
+  .codex-close{top:8px;right:8px;width:30px;height:30px}
+  .codex-tabs{gap:6px;margin-bottom:10px;flex-wrap:wrap;padding-bottom:2px}
+  .codex-tab{flex:0 0 auto;padding:8px 11px;font-size:10px}
+  .codex-card-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .codex-foe-grid,.codex-boon-grid,.codex-ach-grid{grid-template-columns:1fr;gap:10px}
+  .codex-foe-art{height:140px}
+  .codex-half{padding:8px 9px 18px;min-height:84px}
+  .codex-half-text{font-size:11px}
+  .codex-name{font-size:9.5px;padding:0 22px}
+  .codex-flavor{font-size:13px;padding:7px 9px 8px;min-height:34px}
+}
+@media (max-width:420px){
+  .codex-card-grid{grid-template-columns:1fr 1fr}
+  .codex-card-grid .codex-flavor{display:none}
+}

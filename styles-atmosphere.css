@@ -1,0 +1,93 @@
+/* ───────────────── HALF-LIGHT · adaptive atmosphere ─────────────────
+   Sits above the sky wash and below the game UI. Driven by CSS variables
+   set from js/atmosphere.js: --atmo-dawn, --atmo-dusk, --atmo-danger. */
+
+:root {
+  --atmo-dawn: 0;
+  --atmo-dusk: 0;
+  --atmo-danger: 0;
+}
+
+.atmo-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.atmo-layer > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.atmo-tint {
+  transition: opacity 1.2s ease;
+  will-change: opacity;
+}
+
+.atmo-tint-dawn {
+  opacity: var(--atmo-dawn);
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 106%, rgba(255, 172, 92, .30), transparent 62%),
+    radial-gradient(ellipse 58% 44% at 86% 18%, rgba(255, 214, 140, .12), transparent 70%);
+}
+
+.atmo-tint-dusk {
+  opacity: var(--atmo-dusk);
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 106%, rgba(108, 78, 232, .32), transparent 62%),
+    radial-gradient(ellipse 58% 44% at 14% 18%, rgba(152, 122, 255, .14), transparent 70%);
+}
+
+.atmo-tint-danger {
+  opacity: calc(var(--atmo-danger) * .9);
+  background: radial-gradient(ellipse 72% 58% at 50% 46%, transparent 34%, rgba(255, 92, 78, .12) 100%);
+  transition: opacity 1.2s ease;
+}
+
+.atmo-vignette {
+  opacity: calc(.5 + var(--atmo-danger) * .38);
+  background: radial-gradient(ellipse 80% 74% at 50% 48%, transparent 50%, rgba(4, 5, 14, .62) 100%);
+  transition: opacity 1.2s ease;
+}
+
+.atmo-flash {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.atmo-flash.is-daybreak {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 240, 200, .62), rgba(255, 182, 92, .22) 44%, transparent 76%);
+  animation: atmoFlashDay .6s ease-out both;
+}
+
+.atmo-flash.is-nightfall {
+  background: radial-gradient(circle at 50% 50%, rgba(214, 198, 255, .52), rgba(112, 80, 230, .24) 44%, transparent 76%);
+  animation: atmoFlashNight .6s ease-out both;
+}
+
+@keyframes atmoFlashDay {
+  0% { opacity: 0; }
+  16% { opacity: .9; }
+  100% { opacity: 0; }
+}
+
+@keyframes atmoFlashNight {
+  0% { opacity: 0; }
+  16% { opacity: .85; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo-tint,
+  .atmo-tint-danger,
+  .atmo-vignette {
+    transition: none;
+  }
+  .atmo-flash {
+    display: none;
+  }
+}
